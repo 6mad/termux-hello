@@ -156,10 +156,15 @@ integrate_bashrc() {
 # Termux Theme Integration
 if [ -f "$HOME/termux-themes/current-theme.sh" ]; then
     source "$HOME/termux-themes/current-theme.sh"
-    
-    # 获取主题名称并调用主题函数
-    THEME_NAME=$(basename "$HOME/termux-themes/current-theme.sh" .sh)_theme
-    
+
+    # 从配置文件读取主题名称
+    if [ -f "$HOME/termux-themes/.theme-config" ]; then
+        THEME_NAME=$(cat "$HOME/termux-themes/.theme-config")_theme
+    else
+        # 如果没有配置文件，使用默认主题
+        THEME_NAME="cyberpunk_theme"
+    fi
+
     # 检查主题函数是否存在
     if declare -f "$THEME_NAME" > /dev/null 2>&1; then
         $THEME_NAME
