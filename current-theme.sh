@@ -1,55 +1,94 @@
 #!/bin/bash
-# Retro Theme - 复古风格启动页面
+# Cyberpunk Theme - 赛博朋克风格启动页面
 
 # 颜色定义
-RETRO_ORANGE='\033[0;33m'
-RETRO_YELLOW='\033[1;33m'
-RETRO_RED='\033[0;31m'
-RETRO_GREEN='\033[0;32m'
-RETRO_BLUE='\033[0;34m'
-RETRO_WHITE='\033[1;37m'
+CYBER_PINK='\033[0;35m'
+CYBER_CYAN='\033[0;36m'
+CYBER_GREEN='\033[0;32m'
+CYBER_YELLOW='\033[1;33m'
+CYBER_RED='\033[0;31m'
+CYBER_PURPLE='\033[0;34m'
 NC='\033[0m'
 
-# 复古像素边框
-pixel_border() {
-    echo -e "${RETRO_ORANGE}███████████████████████████████████████████████████████████${NC}"
+# 扫描线效果
+scanline() {
+    local width=60
+    for ((i=0; i<5; i++)); do
+        local line=""
+        for ((j=0; j<width; j++)); do
+            if [ $((j % 2)) -eq 0 ]; then
+                line+="${CYBER_GREEN}▄${NC}"
+            else
+                line+=" "
+            fi
+        done
+        echo -e "$line"
+    done
+}
+
+# 霓虹边框
+neon_border() {
+    echo -e "${CYBER_PINK}▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓${NC}"
+}
+
+# 打字机效果
+glitch_text() {
+    local text="$1"
+    local chars=('█' '▓' '▒' '░' '▌' '▀' '▄')
+    for ((i=0; i<${#text}; i++)); do
+        local char="${text:$i:1}"
+        for ((j=0; j<3; j++)); do
+            local glitch="${chars[$((RANDOM % ${#chars[@]}))]}"
+            echo -ne "${CYBER_CYAN}\r${text:0:i}${glitch}${NC}"
+            sleep 0.01
+        done
+        echo -ne "${CYBER_CYAN}\r${text:0:$((i+1))}${NC}"
+    done
+    echo -e "${CYBER_CYAN}${text}${NC}"
 }
 
 # 显示 Logo
 show_logo() {
     echo
-    echo -e "${RETRO_YELLOW}  ███╗   ██╗███████╗ ██████╗ ██████╗ ███████╗ ██████╗██████╗ ███████╗██████╗${NC}"
-    echo -e "${RETRO_YELLOW}  ████╗  ██║██╔════╝██╔════╝██╔═══██╗██╔════╝██╔════╝██╔══██╗██╔════╝██╔══██╗${NC}"
-    echo -e "${RETRO_YELLOW}  ██╔██╗ ██║███████╗██║     ██║   ██║███████╗█████╗  ██████╔╝█████╗  ██████╔╝${NC}"
-    echo -e "${RETRO_YELLOW}  ██║╚██╗██║╚════██║██║     ██║   ██║╚════██║██╔══╝  ██╔══██╗██╔══╝  ██╔══██╗${NC}"
-    echo -e "${RETRO_YELLOW}  ██║ ╚████║███████║╚██████╗╚██████╔╝███████║███████╗██║  ██║███████╗██║  ██║${NC}"
-    echo -e "${RETRO_YELLOW}  ╚═╝  ╚═══╝╚══════╝ ╚═════╝ ╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝${NC}"
+    echo -e "${CYBER_CYAN}    ████████╗██╗   ██╗██████╗ ███████╗██████╗ ███████╗${NC}"
+    echo -e "${CYBER_CYAN}    ╚══██╔══╝██║   ██║██╔══██╗██╔════╝██╔══██╗██╔════╝${NC}"
+    echo -e "${CYBER_PINK}       ██║   ██║   ██║██████╔╝█████╗  ██████╔╝█████╗  ${NC}"
+    echo -e "${CYBER_PINK}       ██║   ██║   ██║██╔══██╗██╔══╝  ██╔══██╗██╔══╝  ${NC}"
+    echo -e "${CYBER_GREEN}       ██║   ╚██████╔╝██║  ██║███████╗██║  ██║███████╗${NC}"
+    echo -e "${CYBER_GREEN}       ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝${NC}"
     echo
 }
 
 # 显示系统信息
 show_info() {
-    echo -e "${RETRO_ORANGE}┌─────────────────────────────────────────────────────────┐${NC}"
-    echo -e "${RETRO_ORANGE}│${NC} ${RETRO_WHITE}USER:${NC}      $(whoami)@$(hostname)                                  ${RETRO_ORANGE}│${NC}"
-    echo -e "${RETRO_ORANGE}│${NC} ${RETRO_WHITE}OS:${NC}        Android $(getprop ro.build.version.release)                                 ${RETRO_ORANGE}│${NC}"
-    echo -e "${RETRO_ORANGE}│${NC} ${RETRO_WHITE}KERNEL:${NC}    $(uname -r)                                               ${RETRO_ORANGE}│${NC}"
-    echo -e "${RETRO_ORANGE}│${NC} ${RETRO_WHITE}UPTIME:${NC}    $(uptime | awk '{print $3,$4}' | sed 's/,//')                         ${RETRO_ORANGE}│${NC}"
-    echo -e "${RETRO_ORANGE}│${NC} ${RETRO_WHITE}SHELL:${NC}     ${SHELL##*/}                                                ${RETRO_ORANGE}│${NC}"
-    echo -e "${RETRO_ORANGE}│${NC} ${RETRO_WHITE}TIME:${NC}      $(date '+%Y-%m-%d %H:%M:%S')                         ${RETRO_ORANGE}│${NC}"
-    echo -e "${RETRO_ORANGE}└─────────────────────────────────────────────────────────┘${NC}"
+    echo -e "${CYBER_PINK}┌─────────────────────────────────────────────────────────┐${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_YELLOW}SYSTEM STATUS${NC}                                           ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}├─────────────────────────────────────────────────────────┤${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_CYAN}USER:${NC}       $(whoami)@$(hostname)                              ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_CYAN}OS:${NC}         Android $(getprop ro.build.version.release)                         ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_CYAN}KERNEL:${NC}     $(uname -r)                                         ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_CYAN}UPTIME:${NC}     $(uptime | awk '{print $3,$4}' | sed 's/,//')              ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_CYAN}SHELL:${NC}      ${SHELL##*/}                                         ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}│${NC} ${CYBER_CYAN}TIME:${NC}       $(date '+%Y-%m-%d %H:%M:%S')                        ${CYBER_PINK}│${NC}"
+    echo -e "${CYBER_PINK}└─────────────────────────────────────────────────────────┘${NC}"
     echo
 }
 
 # 主函数
-retro_theme() {
+cyberpunk_theme() {
     clear
-    pixel_border
+    scanline
+    neon_border
     show_logo
-    pixel_border
+    glitch_text ">> CONNECTING TO NEURAL NETWORK..."
+    echo
     show_info
-    echo -e "${RETRO_RED}[${RETRO_WHITE}SYSTEM ONLINE${RETRO_RED}]${NC} ${RETRO_GREEN}PRESS ANY KEY TO CONTINUE...${NC}"
+    glitch_text ">> SYSTEM READY"
+    echo
+    neon_border
+    scanline
     echo
 }
 
 # 导出主题函数供主脚本调用
-export -f retro_theme
+export -f cyberpunk_theme
