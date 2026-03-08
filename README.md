@@ -47,36 +47,36 @@ bash install.sh
 
 ```bash
 # 列出所有可用主题
-termux-theme list
+tt-theme list
 
 # 设置指定主题
-termux-theme set cyberpunk
+tt-theme set cyberpunk
 
 # 随机选择主题
-termux-theme random
+tt-theme random
 
 # 查看当前主题
-termux-theme current
+tt-theme current
 ```
 
 ### 自动切换
 
 ```bash
 # 根据日期轮换主题（每年循环）
-termux-theme-switch daily
+tt-switch daily
 
 # 顺序轮换主题
-termux-theme-switch sequential
+tt-switch sequential
 
 # 随机选择主题
-termux-theme-switch random
+tt-switch random
 ```
 
 ### 设置每日自动切换
 
 在 `.bashrc` 中添加:
 ```bash
-termux-theme-switch daily
+tt-switch daily
 ```
 
 或者使用 cron（如果可用）:
@@ -163,6 +163,11 @@ bash ~/termux-themes/install.sh uninstall
 - 实现主题管理功能
 - 支持自动切换
 - 提供安装和卸载脚本
+
+### v1.0.1 (2026-03-08)
+- 重命名命令避免与 termux-api 冲突
+- termux-theme → tt-theme
+- termux-theme-switch → tt-switch
 
 ## 联系方式
 

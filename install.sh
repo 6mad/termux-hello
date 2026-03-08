@@ -115,17 +115,17 @@ create_symlinks() {
     
     local bin_dir="$HOME/.local/bin"
     mkdir -p "$bin_dir"
-    
+
     # 创建主题管理器链接
-    if [ ! -L "$bin_dir/termux-theme" ]; then
-        ln -s "$PROJECT_ROOT/scripts/theme-manager.sh" "$bin_dir/termux-theme"
-        echo -e "${GREEN}✓${NC} 创建 'termux-theme' 命令"
+    if [ ! -L "$bin_dir/tt-theme" ]; then
+        ln -s "$PROJECT_ROOT/scripts/theme-manager.sh" "$bin_dir/tt-theme"
+        echo -e "${GREEN}✓${NC} 创建 'tt-theme' 命令"
     fi
-    
+
     # 创建自动切换链接
-    if [ ! -L "$bin_dir/termux-theme-switch" ]; then
-        ln -s "$PROJECT_ROOT/scripts/auto-switch.sh" "$bin_dir/termux-theme-switch"
-        echo -e "${GREEN}✓${NC} 创建 'termux-theme-switch' 命令"
+    if [ ! -L "$bin_dir/tt-switch" ]; then
+        ln -s "$PROJECT_ROOT/scripts/auto-switch.sh" "$bin_dir/tt-switch"
+        echo -e "${GREEN}✓${NC} 创建 'tt-switch' 命令"
     fi
     
     return 0
@@ -218,10 +218,10 @@ install_project() {
     echo -e "${GREEN}═════════════════════════════════════════════════════════════${NC}"
     echo
     echo -e "${YELLOW}使用方法:${NC}"
-    echo -e "  ${BLUE}termux-theme list${NC}         - 列出所有主题"
-    echo -e "  ${BLUE}termux-theme set <theme>${NC}   - 设置主题"
-    echo -e "  ${BLUE}termux-theme random${NC}       - 随机选择主题"
-    echo -e "  ${BLUE}termux-theme-switch daily${NC} - 每日自动切换"
+    echo -e "  ${BLUE}tt-theme list${NC}         - 列出所有主题"
+    echo -e "  ${BLUE}tt-theme set <theme>${NC}   - 设置主题"
+    echo -e "  ${BLUE}tt-theme random${NC}       - 随机选择主题"
+    echo -e "  ${BLUE}tt-switch daily${NC}       - 每日自动切换"
     echo
     echo -e "${YELLOW}提示:${NC}"
     echo -e "  运行 ${BLUE}source ~/.bashrc${NC} 或重新打开终端以应用更改"
@@ -237,14 +237,14 @@ uninstall_project() {
     
     # 移除符号链接
     local bin_dir="$HOME/.local/bin"
-    if [ -L "$bin_dir/termux-theme" ]; then
-        rm "$bin_dir/termux-theme"
-        echo -e "${GREEN}✓${NC} 移除 'termux-theme' 命令"
+    if [ -L "$bin_dir/tt-theme" ]; then
+        rm "$bin_dir/tt-theme"
+        echo -e "${GREEN}✓${NC} 移除 'tt-theme' 命令"
     fi
-    
-    if [ -L "$bin_dir/termux-theme-switch" ]; then
-        rm "$bin_dir/termux-theme-switch"
-        echo -e "${GREEN}✓${NC} 移除 'termux-theme-switch' 命令"
+
+    if [ -L "$bin_dir/tt-switch" ]; then
+        rm "$bin_dir/tt-switch"
+        echo -e "${GREEN}✓${NC} 移除 'tt-switch' 命令"
     fi
     
     # 从 .bashrc 移除集成
